@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
     title: 'AI Flight Planner',
     hook: 'Gathers the weather and airport data for a flight and gives a preliminary go/no-go.',
     stack: 'React · Python · FastAPI · SQLite · Docker · LLM agent',
-    href: 'https://github.com/joshjab/AIFlightPlanner',
+    href: 'https://flightplan.joshjab.com',
   },
   {
     key: 'pidar',

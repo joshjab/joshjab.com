@@ -34,7 +34,7 @@ function flight() {
   return svg(
     `<path d="${d}" fill="none" stroke="var(--a2)" stroke-width="2.5"/>` +
     pts.map(([x, y, l]) => `<circle cx="${x}" cy="${y}" r="5" fill="var(--bg)" stroke="var(--a1)" stroke-width="2"/><text x="${x + 8}" y="${y - 8}" font-size="11" fill="var(--mute)" font-family="var(--data)">${l}</text>`).join('') +
-    `<g class="viz-plane"><path d="M-7 0 L7 0 M0 -6 L0 6 M-3 5 L3 5" stroke="var(--ink)" stroke-width="2"/><animateMotion dur="9s" repeatCount="indefinite" rotate="auto" path="${d}"/></g>`,
+    `<g class="viz-plane"><path d="M-6 0 L8 0 M2 -7 L2 7 M-5 -3 L-5 3" stroke="var(--ink)" stroke-width="2"/><animateMotion dur="9s" repeatCount="indefinite" rotate="auto" path="${d}"/></g>`,
   );
 }
 

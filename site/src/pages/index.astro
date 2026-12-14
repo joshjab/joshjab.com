@@ -33,7 +33,7 @@ import { HOME_FIELD, C182_KTAS, FLIGHT_PLANNER_URL } from '../consts';
         <svg class="route" viewBox="0 0 520 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M20 100 Q260 -10 500 60" fill="none" stroke="var(--a2)" stroke-width="2" stroke-dasharray="6 6"/>
           <circle cx="20" cy="100" r="6" fill="var(--a1)"/><circle cx="500" cy="60" r="6" fill="none" stroke="var(--a1)" stroke-width="2"/>
-          <g class="viz-plane"><path d="M-8 0 L8 0 M0 -7 L0 7 M-3 6 L3 6" stroke="var(--ink)" stroke-width="2"/>
+          <g class="viz-plane"><path d="M-7 0 L9 0 M2 -8 L2 8 M-6 -3.5 L-6 3.5" stroke="var(--ink)" stroke-width="2"/>
             <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="M20 100 Q260 -10 500 60"/></g>
         </svg>
         <div class="dist-known" hidden>
@@ -55,7 +55,7 @@ import { HOME_FIELD, C182_KTAS, FLIGHT_PLANNER_URL } from '../consts';
         <h3>Pilot</h3>
         <p>Private pilot. The flight planner and the LED map both started in the cockpit.</p>
       </div>
-      <div class="card panel">
+      <div class="card panel ham">
         <h3>Ham radio</h3>
         <p>Licensed amateur radio operator. Software-defined radio is also the day job.</p>
       </div>
@@ -94,12 +94,16 @@ import { HOME_FIELD, C182_KTAS, FLIGHT_PLANNER_URL } from '../consts';
   .band { padding: clamp(40px, 6vw, 72px) var(--gutter) 0; }
   .sub { color: var(--mute); margin: 0 0 26px; }
 
-  .about { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); grid-auto-flow: dense; gap: 14px; }
+  .about { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .card { padding: 22px; }
   .card.w2 { grid-column: span 2; }
   .card.w3 { grid-column: span 3; }
-  @media (max-width: 1100px) { .card.w3 { grid-column: span 2; } }
-  @media (max-width: 600px) { .card.w2, .card.w3 { grid-column: auto; } }
+  /* 2 columns: distance and day job full width, the three short cards fill the rows between */
+  @media (max-width: 1100px) {
+    .about { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card.w2, .card.w3, .card.ham { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) { .about { grid-template-columns: minmax(0, 1fr); } }
   .card h3 { margin: 0 0 8px; font-size: 19px; }
   .card p { margin: 0 0 10px; color: var(--ink2); }
   .card p:last-child { margin-bottom: 0; }

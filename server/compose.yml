@@ -9,12 +9,25 @@ services:
       - "443:443/udp"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./site:/srv/site:ro          # built site, synced by deploy.sh
-      - caddy_data:/data             # certificates: keep this volume
+      - ./site:/srv/site:ro              # built site, synced by deploy.sh
+      - ./flightplan/web:/srv/flightplan:ro  # flight planner frontend, synced by deploy-flightplan.sh
+      - caddy_data:/data                 # certificates: keep this volume
       - caddy_config:/config
 
-  # Flight planner: add its backend and frontend services here, then
-  # uncomment the flightplan block in the Caddyfile.
+  # AI Flight Planner API (github.com/joshjab/AIFlightPlanner). The image is built on the
+  # dev machine and loaded here by deploy-flightplan.sh; Caddy serves the frontend itself.
+  # One uvicorn worker: the endpoints are sync, so FastAPI runs them in its threadpool,
+  # and a second Python process would not fit in this box's memory.
+  flightplan-api:
+    image: aiflightplanner-backend:prod
+    restart: unless-stopped
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8003 --workers 1
+    working_dir: /app
+    volumes:
+      - ./flightplan/sql_app.db:/app/sql_app.db   # prebuilt airport database (84k airports)
+    environment:
+      PYTHONUNBUFFERED: "1"
+    mem_limit: 220m
 
 volumes:
   caddy_data:

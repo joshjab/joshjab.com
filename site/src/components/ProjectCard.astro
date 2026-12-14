@@ -29,8 +29,9 @@ const cls = ['proj', 'panel', p.wide && 'wide', p.full && 'full'].filter(Boolean
   .viz { margin-top: auto; height: 190px; position: relative; }
   .viz :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .stack { padding: 12px 22px 16px; font-size: 12.5px; color: var(--faint); border-top: 1px solid var(--line); }
-  @media (max-width: 900px) { .proj, .proj.wide { grid-column: span 3; } }
-  @media (max-width: 600px) { .proj, .proj.wide { grid-column: 1 / -1; } }
+  /* 900 and below: everything pairs up, including the full-width card, so six cards fill three rows */
+  @media (max-width: 900px) { .proj, .proj.wide, .proj.full { grid-column: span 3; } }
+  @media (max-width: 600px) { .proj, .proj.wide, .proj.full { grid-column: 1 / -1; } }
 </style>
 
 <style is:global>

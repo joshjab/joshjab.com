@@ -13,10 +13,16 @@ joshjab.com {
 
 	# Visitor's approximate location for the About page's "how far am I from you" card.
 	# Cloudflare's "Add visitor location headers" managed transform sets these; nothing is stored.
+	# Only plain numbers are echoed, so a forged header can't break the JSON.
 	handle /api/where {
 		header Content-Type application/json
 		header Cache-Control no-store
-		respond `{"lat":"{http.request.header.Cf-Iplatitude}","lon":"{http.request.header.Cf-Iplongitude}"}` 200
+		@geo {
+			header_regexp Cf-Iplatitude ^-?[0-9]{1,3}(\.[0-9]{1,8})?$
+			header_regexp Cf-Iplongitude ^-?[0-9]{1,3}(\.[0-9]{1,8})?$
+		}
+		respond @geo `{"lat":"{http.request.header.Cf-Iplatitude}","lon":"{http.request.header.Cf-Iplongitude}"}` 200
+		respond `{"lat":"","lon":""}` 200
 	}
 
 	header {
@@ -40,7 +46,22 @@ www.joshjab.com {
 	redir https://joshjab.com{uri} permanent
 }
 
-# flightplan.joshjab.com {
-# 	Uncomment once the flight planner is in compose.yml.
-# 	reverse_proxy flightplan-frontend:80
-# }
+# AI Flight Planner: Caddy serves the built React app and passes /api to the backend container.
+flightplan.joshjab.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+	}
+	handle /api/* {
+		reverse_proxy flightplan-api:8003
+	}
+	handle {
+		root * /srv/flightplan
+		try_files {path} /index.html
+		file_server
+	}
+}

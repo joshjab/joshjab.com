@@ -11,7 +11,7 @@ export const SITE = {
 export const HOME_FIELD = { id: 'KHSV', lat: 34.6372, lon: -86.7751 };
 // Cessna 182 cruise true airspeed used for the flight-time estimate, in knots.
 export const C182_KTAS = 135;
-export const FLIGHT_PLANNER_URL = 'https://github.com/joshjab/AIFlightPlanner';
+export const FLIGHT_PLANNER_URL = 'https://flightplan.joshjab.com';
 
 // Icon links: resume, LinkedIn, GitHub, email.
 export const LINKS: { label: string; href: string; icon: 'resume' | 'linkedin' | 'github' | 'email' }[] = [
