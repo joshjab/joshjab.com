@@ -1,0 +1,17 @@
+---
+// One employer or school logo, set at a fixed height in a single quiet gray.
+import { Image } from 'astro:assets';
+import { LOGOS, type LogoKey } from '../data/logos';
+
+interface Props { k: LogoKey; height?: number; class?: string }
+const { k, height = 22, class: cls } = Astro.props;
+const l = LOGOS[k];
+const h = Math.round(height * ('scale' in l ? l.scale : 1));
+const width = Math.round((l.src.width / l.src.height) * h);
+---
+
+<Image src={l.src} alt={l.alt} title={l.alt} height={h} width={width} densities={[1, 2]} class:list={['org-logo', cls]} />
+
+<style>
+  .org-logo { display: block; width: auto; filter: grayscale(1) brightness(1.6); opacity: .62; }
+</style>

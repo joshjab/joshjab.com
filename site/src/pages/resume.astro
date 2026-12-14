@@ -4,25 +4,27 @@ import Base from '../layouts/Base.astro';
 import IconLinks from '../components/IconLinks.astro';
 import headshot from '../assets/headshot.jpg';
 import { SITE } from '../consts';
+import OrgLogo from '../components/OrgLogo.astro';
+import type { LogoKey } from '../data/logos';
 
 // From the 2026 resume (public/resume.pdf).
 const jobs = [
-  { when: 'Jun 2025 – now', title: 'Lab Technical Lead', org: 'PeopleTec, Redstone Arsenal',
+  { logo: 'peopletec' as LogoKey, when: 'Jun 2025 – now', title: 'Lab Technical Lead', org: 'PeopleTec, Redstone Arsenal',
     text: 'Integration and lab-based risk reduction on Army Aviation systems integration labs, alongside a modeling and simulation environment. Built the processes and knowledge management that carry lessons from one program to the next. Key role for Army Aviation at Ivy Sting and Project Convergence Capstone.',
     tags: ['Next Generation C2', 'Air Launched Effects', 'CMOSS Mounted Form Factor'] },
-  { when: 'Jun 2023 – Jun 2025', title: 'Technical Lead', org: 'PeopleTec, Huntsville',
+  { logo: 'peopletec' as LogoKey, when: 'Jun 2023 – Jun 2025', title: 'Technical Lead', org: 'PeopleTec, Huntsville',
     text: 'Led a team building software-defined radio prototypes and automated test for modular communications on aviation platforms. Trade studies and MBSE to shape Army Aviation communications and datalink architecture. Panelist at the MOSA Summit.',
     tags: ['SDR', 'MBSE', 'FACE', 'CMOSS', 'SOSA', 'C++', 'Python'] },
-  { when: 'Feb 2022 – Jun 2023', title: 'Research Engineer', org: 'Georgia Tech Research Institute',
+  { logo: 'gtri' as LogoKey, when: 'Feb 2022 – Jun 2023', title: 'Research Engineer', org: 'Georgia Tech Research Institute',
     text: 'MBSE and software for Modular Open Systems Architecture standards. Artifacts, software and CI/CD for DO-178C flight-certified applications. Wrote and taught a GT Professional Education course (DEF 4548P) on MORA, VICTORY and SCA.',
     tags: ['MOSA', 'DO-178C', 'FACE data modeling', 'CI/CD'] },
-  { when: 'May 2019 – Feb 2022', title: 'Software Engineer', org: 'Trideum, at Redstone Test Center',
+  { logo: 'trideum' as LogoKey, when: 'May 2019 – Feb 2022', title: 'Software Engineer', org: 'Trideum, at Redstone Test Center',
     text: 'Built a cyber test capability across IP networks, the radio spectrum and aircraft data buses. Software-defined radio tools that characterize spectrum and simulate DoD datalinks for hardware-in-the-loop testing. Distributed HWIL for aircraft survivability equipment over MIL-STD-1553 and DDS.',
     tags: ['SDR', 'GNU Radio', 'MIL-STD-1553', 'DDS', 'HWIL'] },
 ];
 const education = [
-  { when: 'Est. Dec 2027', title: 'MS, Computer Science', org: 'Georgia Tech (in progress)' },
-  { when: '2019', title: 'BEE, Electrical Engineering', org: 'Auburn University' },
+  { logo: 'gatech' as LogoKey, when: 'Est. Dec 2027', title: 'MS, Computer Science', org: 'Georgia Tech (in progress)' },
+  { logo: 'auburn' as LogoKey, when: '2019', title: 'BEE, Electrical Engineering', org: 'Auburn University' },
 ];
 const extras = [
   'Private pilot certificate', 'Amateur radio license', 'PMP', 'OCSMP', 'Security+',
@@ -51,7 +53,7 @@ const extras = [
       <section id="experience" aria-label="Experience">
         {jobs.map((j) => (
           <article class="job">
-            <p class="when data">{j.when}</p>
+            <div class="meta"><p class="when data">{j.when}</p><OrgLogo k={j.logo} /></div>
             <div>
               <h2>{j.title}<span class="org"> · {j.org}</span></h2>
               <p>{j.text}</p>
@@ -65,7 +67,7 @@ const extras = [
         <h2 class="sec" id="edu-h">Education</h2>
         {education.map((e) => (
           <article class="job">
-            <p class="when data">{e.when}</p>
+            <div class="meta"><p class="when data">{e.when}</p><OrgLogo k={e.logo} /></div>
             <div><h2>{e.title}<span class="org"> · {e.org}</span></h2></div>
           </article>
         ))}
@@ -94,6 +96,7 @@ const extras = [
   .toc a:hover::before { width: 56px; }
 
   .job { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .meta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
   .when { margin: 3px 0 0; font-size: 13px; color: var(--faint); white-space: nowrap; }
   .job h2 { font-size: 18px; margin: 0 0 6px; font-weight: 600; }
   .org { color: var(--mute); font-weight: 500; }
@@ -108,5 +111,9 @@ const extras = [
     .resume { grid-template-columns: 1fr; }
     .sticky { position: static; }
   }
-  @media (max-width: 480px) { .job { grid-template-columns: 1fr; gap: 4px; } }
+  @media (max-width: 480px) {
+    .job { grid-template-columns: 1fr; gap: 8px; }
+    .meta { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 14px; }
+    .when { margin: 0; }
+  }
 </style>
