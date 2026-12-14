@@ -20,10 +20,10 @@ deploy.sh  Build locally, rsync the site and config to the box, reload Caddy.
 1. Lightsail, Ohio (us-east-2): create an **Ubuntu 24.04 LTS** instance, 512 MB plan, with your SSH key.
 2. Lightsail **Networking** tab for the instance: firewall allows 22, 80, 443 (TCP) and 443 (UDP, for HTTP/3).
 3. Attach the static IP (Lightsail Networking). Cloudflare proxies joshjab.com to it, so DNS never changes; set Cloudflare SSL/TLS to Full (strict).
-4. Add an ssh alias on your machine (`~/.ssh/config`):
+4. Add an ssh alias on your machine (`~/.ssh/config`), with HostName set to the static IP from Lightsail → Networking:
    ```
    Host joshjab
-     HostName joshjab-origin  # the static IP, see Lightsail Networking
+     HostName STATIC_IP
      User ubuntu
      IdentityFile ~/.ssh/LightsailDefaultKey-us-east-2.pem
    ```
