@@ -26,6 +26,14 @@ const education = [
   { logo: 'gatech' as LogoKey, when: 'Est. Dec 2027', title: 'MS, Computer Science', org: 'Georgia Tech (in progress)' },
   { logo: 'auburn' as LogoKey, when: '2019', title: 'BEE, Electrical Engineering', org: 'Auburn University' },
 ];
+// Proficiencies column of the 2026 resume.
+const skills = [
+  { label: 'Programming', items: ['Python', 'C++', 'C', 'Java', 'Assembly'] },
+  { label: 'Software', items: ['Cameo EA', 'GNU Radio', 'ESXi', 'Parasoft', 'SolidWorks', 'Inventor'] },
+  { label: 'Skills', items: ['Technical leadership', 'MBSE', 'Proposal development', 'CMOSS/SOSA system design',
+    'Software-defined radio', 'Linux development', 'Agile development', 'Hypervisor management',
+    '3D printing', 'Soldering', 'CAD design'] },
+];
 const extras = [
   'Private pilot certificate', 'Amateur radio license', 'PMP', 'OCSMP', 'Security+',
   'HATS Young Professional of the Year, 2025', 'Eagle Scout',
@@ -46,6 +54,14 @@ const extras = [
           <a href="#more">Certificates and awards</a>
         </nav>
         <IconLinks />
+        <section class="skills" aria-label="Proficiencies">
+          {skills.map((g) => (
+            <div class="skill-group">
+              <h2>{g.label}</h2>
+              <ul>{g.items.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          ))}
+        </section>
       </div>
     </aside>
 
@@ -84,7 +100,12 @@ const extras = [
 
 <style>
   .resume { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); padding: clamp(24px, 5vw, 64px) var(--gutter) 0; }
-  .sticky { position: sticky; top: 32px; }
+  /* Sticky only when the whole column fits on screen, so nothing gets cut off on short laptops. */
+  @media (min-height: 920px) { .sticky { position: sticky; top: 32px; } }
+  .skills { margin-top: 32px; display: grid; gap: 18px; max-width: 30em; }
+  .skill-group h2 { font-size: 13px; font-weight: 600; color: var(--mute); margin: 0 0 8px; letter-spacing: 0; }
+  .skill-group ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-group li { font-size: 14px; line-height: 1.2; color: var(--ink2); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 6px 9px; }
   .head { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line2); display: block; margin-bottom: 20px; }
   h1 { font-size: clamp(34px, 4vw, 48px); margin: 0 0 10px; }
   .role { margin: 0 0 4px; color: var(--ink2); font-size: 18px; }
