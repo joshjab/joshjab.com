@@ -1,0 +1,31 @@
+---
+// Icon-only links (resume, LinkedIn, GitHub, email). Icons are Tabler (MIT), inlined at build time.
+import cv from '@tabler/icons/outline/file-cv.svg?raw';
+import linkedin from '@tabler/icons/outline/brand-linkedin.svg?raw';
+import github from '@tabler/icons/outline/brand-github.svg?raw';
+import mail from '@tabler/icons/outline/mail.svg?raw';
+import { LINKS } from '../consts';
+
+interface Props { size?: number }
+const { size = 22 } = Astro.props;
+const icons: Record<string, string> = { resume: cv, linkedin, github, email: mail };
+const clean = (svg: string) =>
+  svg.replace(/width="24"/, `width="${size}"`).replace(/height="24"/, `height="${size}"`).replace(/class="[^"]*"/, 'aria-hidden="true" focusable="false"');
+---
+
+<ul class="icon-links">
+  {LINKS.map((l) => (
+    <li>
+      <a href={l.href} aria-label={l.label} title={l.label} set:html={clean(icons[l.icon])} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .icon-links { list-style: none; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  .icon-links a {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px;
+    color: var(--ink2); border: 1px solid var(--line); background: var(--panel);
+  }
+  .icon-links a:hover { color: var(--a1); border-color: var(--line2); }
+</style>

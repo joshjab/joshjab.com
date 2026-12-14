@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import IconLinks from '../components/IconLinks.astro';
+import headshot from '../assets/headshot.jpg';
+import { SITE } from '../consts';
+
+// From the 2026 resume (public/resume.pdf).
+const jobs = [
+  { when: 'Jun 2025 – now', title: 'Lab Technical Lead', org: 'PeopleTec, Redstone Arsenal',
+    text: 'Integration and lab-based risk reduction on Army Aviation systems integration labs, alongside a modeling and simulation environment. Built the processes and knowledge management that carry lessons from one program to the next. Key role for Army Aviation at Ivy Sting and Project Convergence Capstone.',
+    tags: ['Next Generation C2', 'Air Launched Effects', 'CMOSS Mounted Form Factor'] },
+  { when: 'Jun 2023 – Jun 2025', title: 'Technical Lead', org: 'PeopleTec, Huntsville',
+    text: 'Led a team building software-defined radio prototypes and automated test for modular communications on aviation platforms. Trade studies and MBSE to shape Army Aviation communications and datalink architecture. Panelist at the MOSA Summit.',
+    tags: ['SDR', 'MBSE', 'FACE', 'CMOSS', 'SOSA', 'C++', 'Python'] },
+  { when: 'Feb 2022 – Jun 2023', title: 'Research Engineer', org: 'Georgia Tech Research Institute',
+    text: 'MBSE and software for Modular Open Systems Architecture standards. Artifacts, software and CI/CD for DO-178C flight-certified applications. Wrote and taught a GT Professional Education course (DEF 4548P) on MORA, VICTORY and SCA.',
+    tags: ['MOSA', 'DO-178C', 'FACE data modeling', 'CI/CD'] },
+  { when: 'May 2019 – Feb 2022', title: 'Software Engineer', org: 'Trideum, at Redstone Test Center',
+    text: 'Built a cyber test capability across IP networks, the radio spectrum and aircraft data buses. Software-defined radio tools that characterize spectrum and simulate DoD datalinks for hardware-in-the-loop testing. Distributed HWIL for aircraft survivability equipment over MIL-STD-1553 and DDS.',
+    tags: ['SDR', 'GNU Radio', 'MIL-STD-1553', 'DDS', 'HWIL'] },
+];
+const education = [
+  { when: 'Est. Dec 2027', title: 'MS, Computer Science', org: 'Georgia Tech (in progress)' },
+  { when: '2019', title: 'BEE, Electrical Engineering', org: 'Auburn University' },
+];
+const extras = [
+  'Private pilot certificate', 'Amateur radio license', 'PMP', 'OCSMP', 'Security+',
+  'HATS Young Professional of the Year, 2025', 'Eagle Scout',
+];
+---
+
+<Base title="Resume" nav="resume" wide>
+  <div class="resume">
+    <aside class="side">
+      <div class="sticky">
+        <Image src={headshot} alt={`Photo of ${SITE.name}`} width={140} height={140} densities={[1, 2]} class="head" />
+        <h1>{SITE.name}</h1>
+        <p class="role">{SITE.headline}</p>
+        <p class="muted">{SITE.location}</p>
+        <nav class="toc" aria-label="Resume sections">
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#more">Certificates and awards</a>
+        </nav>
+        <IconLinks />
+      </div>
+    </aside>
+
+    <div class="body">
+      <section id="experience" aria-label="Experience">
+        {jobs.map((j) => (
+          <article class="job">
+            <p class="when data">{j.when}</p>
+            <div>
+              <h2>{j.title}<span class="org"> · {j.org}</span></h2>
+              <p>{j.text}</p>
+              <ul class="tags">{j.tags.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="education" aria-labelledby="edu-h">
+        <h2 class="sec" id="edu-h">Education</h2>
+        {education.map((e) => (
+          <article class="job">
+            <p class="when data">{e.when}</p>
+            <div><h2>{e.title}<span class="org"> · {e.org}</span></h2></div>
+          </article>
+        ))}
+      </section>
+
+      <section id="more" aria-labelledby="more-h">
+        <h2 class="sec" id="more-h">Certificates and awards</h2>
+        <ul class="tags big">{extras.map((t) => <li>{t}</li>)}</ul>
+        <p class="pdf"><a href="/resume.pdf">Download the full resume (PDF)</a></p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .resume { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); padding: clamp(24px, 5vw, 64px) var(--gutter) 0; }
+  .sticky { position: sticky; top: 32px; }
+  .head { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line2); display: block; margin-bottom: 20px; }
+  h1 { font-size: clamp(34px, 4vw, 48px); margin: 0 0 10px; }
+  .role { margin: 0 0 4px; color: var(--ink2); font-size: 18px; }
+  .side .muted { margin: 0 0 24px; }
+  .toc { display: grid; gap: 4px; margin: 0 0 24px; font-family: var(--title); font-stretch: 112%; font-size: 15px; }
+  .toc a { display: flex; align-items: center; gap: 12px; color: var(--mute); text-decoration: none; padding: 6px 0; }
+  .toc a::before { content: ""; width: 28px; height: 1px; background: currentColor; transition: width .2s; }
+  .toc a:hover { color: var(--ink); }
+  .toc a:hover::before { width: 56px; }
+
+  .job { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .when { margin: 3px 0 0; font-size: 13px; color: var(--faint); white-space: nowrap; }
+  .job h2 { font-size: 18px; margin: 0 0 6px; font-weight: 600; }
+  .org { color: var(--mute); font-weight: 500; }
+  .job p { margin: 0; color: var(--mute); font-size: 16px; }
+  .sec { font-size: 22px; margin: 48px 0 4px; }
+  .tags { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font: 12.5px/1 var(--data); color: var(--a1); background: #6b8cff14; border: 1px solid #6b8cff33; padding: 6px 9px; border-radius: 3px; }
+  .tags.big li { font: 15px/1.2 var(--body); color: var(--ink2); background: var(--panel); border-color: var(--line); padding: 9px 12px; }
+  .pdf { margin: 28px 0 0; }
+
+  @media (max-width: 860px) {
+    .resume { grid-template-columns: 1fr; }
+    .sticky { position: static; }
+  }
+  @media (max-width: 480px) { .job { grid-template-columns: 1fr; gap: 4px; } }
+</style>

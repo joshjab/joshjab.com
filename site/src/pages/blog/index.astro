@@ -6,7 +6,7 @@ const posts = (await getCollection('posts', ({ data }) => data.status === 'publi
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<Base title="Writing">
+<Base title="Writing" nav="writing">
   <h1>Writing</h1>
   <ul>
     {posts.map((p) => (

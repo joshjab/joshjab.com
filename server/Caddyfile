@@ -11,6 +11,14 @@ joshjab.com {
 	redir /about* / permanent
 	redir /feed* /blog/ permanent
 
+	# Visitor's approximate location for the About page's "how far am I from you" card.
+	# Cloudflare's "Add visitor location headers" managed transform sets these; nothing is stored.
+	handle /api/where {
+		header Content-Type application/json
+		header Cache-Control no-store
+		respond `{"lat":"{http.request.header.Cf-Iplatitude}","lon":"{http.request.header.Cf-Iplongitude}"}` 200
+	}
+
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options nosniff

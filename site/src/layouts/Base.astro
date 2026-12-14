@@ -1,21 +1,33 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import { SITE } from '../consts';
+import IconLinks from '../components/IconLinks.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  nav?: 'about' | 'projects' | 'writing' | 'resume';
+  wide?: boolean;
 }
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, nav, wide = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.headline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  { k: 'about', label: 'About', href: '/' },
+  { k: 'projects', label: 'Projects', href: '/#projects' },
+  { k: 'writing', label: 'Writing', href: '/blog/' },
+  { k: 'resume', label: 'Resume', href: '/resume/' },
+];
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#08090a" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -25,55 +37,99 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-      <a href="/" class="brand" aria-label="Home">
-        <Image src={logo} alt="" width={40} height={40} />
-        <span>{SITE.name}</span>
-      </a>
-      <nav>
-        <a href="/">Home</a>
-        <a href="/blog/">Writing</a>
-        <a href="/resume.pdf">Resume</a>
+      <a href="/" class="brand">{SITE.short}</a>
+      <nav aria-label="Main">
+        {links.map((l) => (
+          <a href={l.href} aria-current={nav === l.k ? 'page' : undefined}>{l.label}</a>
+        ))}
       </nav>
     </header>
-    <main>
+    <main id="main" class={wide ? 'wide' : 'narrow'}>
       <slot />
     </main>
-    <footer>© {new Date().getFullYear()} {SITE.name}</footer>
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} {SITE.short}</span>
+      <IconLinks size={20} />
+    </footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --fg: #16181d;
-    --muted: #5b6270;
-    --bg: #ffffff;
-    --line: #e3e6eb;
-    --accent: #2563eb;
-    color-scheme: light dark;
+    color-scheme: dark;
+    /* Ground and panels: Linear's night palette */
+    --bg: #08090a;
+    --panel: #0f1011;
+    --raise: #16171a;
+    --line: #23252a;
+    --line2: #34343a;
+    --ink: #f7f8f8;
+    --ink2: #d0d6e0;
+    --mute: #8a8f98;
+    --faint: #62666d;
+    /* Sectional chart accents */
+    --a1: #6b8cff; /* VFR blue: links, data */
+    --a2: #e0489b; /* magenta: routes, the active thing */
+    --a3: #7fd18b; /* green: engaged, VFR */
+    --title: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+    --body: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+    --data: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --r: 6px;
+    --gutter: clamp(16px, 4vw, 40px);
+    /* Glass-cockpit bezel: an inset double frame on every panel */
+    --bezel: inset 0 0 0 4px #0b0c0e, inset 0 0 0 5px #23262c;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg: #e8eaee; --muted: #9aa3b2; --bg: #111317; --line: #262a31; --accent: #7aa2ff; }
-  }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 24px; }
   body {
-    margin: 0;
-    font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color: var(--fg);
-    background: var(--bg);
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 17px/1.6 var(--body); font-stretch: 104%;
+    overflow-x: clip; -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); }
-  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  .site-header {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    flex-wrap: wrap; padding: 0.75rem 1.25rem; background: #000; color: #fff;
-  }
-  .site-header a { color: #fff; text-decoration: none; }
-  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
-  .brand img { filter: invert(1); }
-  nav { display: flex; gap: 1.25rem; }
-  nav a:hover { text-decoration: underline; }
-  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; border-top: 1px solid var(--line); }
+  a { color: var(--a1); text-underline-offset: 3px; }
+  a:hover { color: #93abff; }
+  :focus-visible { outline: 2px solid var(--a1); outline-offset: 2px; }
   img { max-width: 100%; height: auto; }
-  .muted { color: var(--muted); }
+  h1, h2, h3, h4 { font-family: var(--title); font-stretch: 112%; letter-spacing: -0.01em; line-height: 1.1; }
+  h1 { font-size: clamp(36px, 5.4vw, 60px); font-weight: 700; line-height: 1.02; margin: 0 0 0.4em; }
+  h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 650; margin: 0 0 0.25em; }
+  h3 { font-size: 20px; font-weight: 650; }
+  .muted { color: var(--mute); }
+  .data { font-family: var(--data); font-stretch: normal; }
+  .panel {
+    background: var(--panel); border: 1px solid #2b2f36; border-radius: var(--r);
+    box-shadow: var(--bezel);
+  }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 12px; z-index: 10; }
+  .skip:focus { left: 8px; }
+
+  .site-header {
+    display: flex; align-items: center; gap: 8px 24px; flex-wrap: wrap;
+    max-width: 1240px; margin: 0 auto; padding: 16px var(--gutter);
+    font-family: var(--title); font-stretch: 112%;
+  }
+  .brand { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; margin-inline-end: auto; }
+  .brand:hover { color: var(--ink); }
+  .site-header nav { display: flex; gap: 4px 20px; flex-wrap: wrap; font-size: 15px; }
+  .site-header nav a { color: var(--mute); text-decoration: none; padding: 10px 0; }
+  .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--ink); }
+
+  main.narrow { max-width: 760px; margin: 0 auto; padding: 32px var(--gutter) 64px; }
+  main.wide { max-width: 1240px; margin: 0 auto; padding: 0 0 48px; }
+  main.narrow article { line-height: 1.7; }
+  main.narrow article h1 { font-size: clamp(30px, 4.4vw, 44px); }
+  main.narrow article img { border-radius: var(--r); }
+  main.narrow pre { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+  main.narrow code { font-family: var(--data); font-size: 0.9em; }
+
+  .site-footer {
+    max-width: 1240px; margin: 0 auto; padding: 24px var(--gutter) 40px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    color: var(--faint); font-size: 14px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>

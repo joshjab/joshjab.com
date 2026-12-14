@@ -1,0 +1,43 @@
+---
+import type { Project } from '../data/projects';
+import { VIZ } from '../lib/viz';
+
+interface Props { p: Project }
+const { p } = Astro.props;
+const Tag = p.href ? 'a' : 'div';
+const cls = ['proj', 'panel', p.wide && 'wide', p.full && 'full'].filter(Boolean).join(' ');
+---
+
+<Tag class={cls} href={p.href}>
+  <div class="top">
+    <h3>{p.title}</h3>
+    <p>{p.hook}</p>
+  </div>
+  <div class="viz" set:html={VIZ[p.key]()} />
+  <div class="stack data">{p.stack}</div>
+</Tag>
+
+<style>
+  .proj { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; color: inherit; text-decoration: none; }
+  .proj.wide { grid-column: span 3; }
+  .proj.full { grid-column: 1 / -1; }
+  a.proj:hover { border-color: var(--line2); }
+  a.proj:hover h3 { color: var(--a1); }
+  .top { padding: 22px 22px 0; }
+  h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.15; }
+  p { margin: 0; color: var(--mute); font-size: 15px; max-width: 52ch; }
+  .viz { margin-top: auto; height: 190px; position: relative; }
+  .viz :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stack { padding: 12px 22px 16px; font-size: 12.5px; color: var(--faint); border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .proj, .proj.wide { grid-column: span 3; } }
+  @media (max-width: 600px) { .proj, .proj.wide { grid-column: 1 / -1; } }
+</style>
+
+<style is:global>
+  @keyframes viz-pulse { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+  @keyframes viz-up { from { transform: translateY(0) } to { transform: translateY(-50%) } }
+  @keyframes viz-spin { to { transform: rotate(360deg) } }
+  @keyframes viz-blink { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+  @keyframes viz-room { 0%, 30% { fill-opacity: .06 } 40%, 70% { fill-opacity: .45 } 80%, 100% { fill-opacity: .06 } }
+  @media (prefers-reduced-motion: reduce) { .viz-plane { display: none; } }
+</style>
