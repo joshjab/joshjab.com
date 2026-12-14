@@ -1,0 +1,21 @@
+# Everything on the joshjab.com box. `docker compose up -d` from this folder.
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv/site:ro          # built site, synced by deploy.sh
+      - caddy_data:/data             # certificates: keep this volume
+      - caddy_config:/config
+
+  # Flight planner: add its backend and frontend services here, then
+  # uncomment the flightplan block in the Caddyfile.
+
+volumes:
+  caddy_data:
+  caddy_config:

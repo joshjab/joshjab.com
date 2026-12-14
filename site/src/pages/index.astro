@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import headshot from '../assets/headshot.jpg';
+import { SITE, LINKS } from '../consts';
+
+const posts = (await getCollection('posts', ({ data }) => data.status === 'published'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Base>
+  <section class="hero">
+    <Image src={headshot} alt={`Photo of ${SITE.name}`} width={180} height={190} densities={[1, 2]} class="headshot" loading="eager" />
+    <div>
+      <h1>{SITE.name}</h1>
+      <p class="headline">{SITE.headline}</p>
+      <p class="muted">{SITE.location}</p>
+      <ul class="links">
+        {LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>About</h2>
+    <p>
+      I lead lab integration and risk reduction on Army Aviation systems integration labs at PeopleTec,
+      working across software-defined radio, modular open systems standards (FACE, CMOSS, SOSA) and
+      model-based systems engineering. Before that I was a research engineer at the Georgia Tech Research
+      Institute and a software engineer building cyber and hardware-in-the-loop test capabilities for the
+      Redstone Test Center. Auburn electrical engineer, private pilot, ham radio operator.
+    </p>
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li>
+          <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+          <span class="muted"> · {p.data.date.getFullYear()}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .headshot { border-radius: 50%; object-fit: cover; width: 180px; height: 180px; }
+  h1 { margin: 0; font-size: 2.1rem; line-height: 1.2; }
+  .headline { margin: 0.35rem 0 0; font-size: 1.15rem; }
+  .hero .muted { margin: 0.2rem 0 0; }
+  .links { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  .posts { padding-left: 1.1rem; }
+  h2 { font-size: 1.2rem; border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
+</style>
