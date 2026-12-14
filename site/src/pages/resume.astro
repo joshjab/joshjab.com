@@ -11,10 +11,10 @@ import type { LogoKey } from '../data/logos';
 const jobs = [
   { logo: 'peopletec' as LogoKey, when: 'Jun 2025 – now', title: 'Lab Technical Lead', org: 'PeopleTec, Redstone Arsenal',
     text: 'Integration and lab-based risk reduction on Army Aviation systems integration labs, alongside a modeling and simulation environment. Built the processes and knowledge management that carry lessons from one program to the next. Key role for Army Aviation at Ivy Sting and Project Convergence Capstone.',
-    tags: ['Next Generation C2', 'Air Launched Effects', 'CMOSS Mounted Form Factor'] },
-  { logo: 'peopletec' as LogoKey, when: 'Jun 2023 – Jun 2025', title: 'Technical Lead', org: 'PeopleTec, Huntsville',
+    tags: [] as string[], joined: true }, // same company as the next role: one block, one logo, one tag list
+  { logo: undefined, when: 'Jun 2023 – Jun 2025', title: 'Technical Lead', org: 'PeopleTec, Huntsville',
     text: 'Led a team building software-defined radio prototypes and automated test for modular communications on aviation platforms. Trade studies and MBSE to shape Army Aviation communications and datalink architecture. Panelist at the MOSA Summit.',
-    tags: ['SDR', 'MBSE', 'FACE', 'CMOSS', 'SOSA', 'C++', 'Python'] },
+    tags: ['Next Generation C2', 'Air Launched Effects', 'CMOSS Mounted Form Factor', 'SDR', 'MBSE', 'FACE', 'CMOSS', 'SOSA', 'C++', 'Python'] },
   { logo: 'gtri' as LogoKey, when: 'Feb 2022 – Jun 2023', title: 'Research Engineer', org: 'Georgia Tech Research Institute',
     text: 'MBSE and software for Modular Open Systems Architecture standards. Artifacts, software and CI/CD for DO-178C flight-certified applications. Wrote and taught a GT Professional Education course (DEF 4548P) on MORA, VICTORY and SCA.',
     tags: ['MOSA', 'DO-178C', 'FACE data modeling', 'CI/CD'] },
@@ -68,12 +68,12 @@ const extras = [
     <div class="body">
       <section id="experience" aria-label="Experience">
         {jobs.map((j) => (
-          <article class="job">
-            <div class="meta"><p class="when data">{j.when}</p><OrgLogo k={j.logo} /></div>
+          <article class:list={['job', { joined: 'joined' in j && j.joined }]}>
+            <div class="meta"><p class="when data">{j.when}</p>{j.logo && <OrgLogo k={j.logo} />}</div>
             <div>
               <h2>{j.title}<span class="org"> · {j.org}</span></h2>
               <p>{j.text}</p>
-              <ul class="tags">{j.tags.map((t) => <li>{t}</li>)}</ul>
+              {j.tags.length > 0 && <ul class="tags">{j.tags.map((t) => <li>{t}</li>)}</ul>}
             </div>
           </article>
         ))}
@@ -117,6 +117,7 @@ const extras = [
   .toc a:hover::before { width: 56px; }
 
   .job { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .job.joined { border-bottom: 0; padding-bottom: 4px; }
   .meta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
   .when { margin: 3px 0 0; font-size: 13px; color: var(--faint); white-space: nowrap; }
   .job h2 { font-size: 18px; margin: 0 0 6px; font-weight: 600; }
